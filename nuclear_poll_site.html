@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stop Nuclear Testing - Vote</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .poll-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+
+    .poll-container:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 50px rgba(0,0,0,0.6);
+    }
+
+    .poll-left {
+      background: linear-gradient(45deg, #3498db, #2ecc71);
+      animation: calmPulse 3s infinite alternate;
+    }
+
+    .poll-right {
+      background: linear-gradient(45deg, #e74c3c, #8e0000);
+      animation: devilGlow 2s infinite alternate;
+    }
+
+    @keyframes calmPulse {
+      0% { box-shadow: 0 0 20px #3498db; }
+      100% { box-shadow: 0 0 50px #2ecc71; }
+    }
+
+    @keyframes devilGlow {
+      0% { box-shadow: 0 0 30px #e74c3c; }
+      100% { box-shadow: 0 0 80px #8e0000; }
+    }
+
+    h1 {
+      font-size: 28px;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+      margin-bottom: 20px;
+    }
+
+    .emoji {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 70%;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      backdrop-filter: blur(2px);
+    }
+
+    .left { background: #27ae60; }
+    .right { background: #c0392b; }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      filter: brightness(1.2);
+    }
+
+    .results {
+      margin-top: 15px;
+      font-size: 18px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="poll-container poll-left">
+    <div class="emoji">😇</div>
+    <h1>Stop harming our planet</h1>
+    <button class="left" onclick="vote('stop')">Vote Here</button>
+    <div class="results" id="results-stop">0 votes</div>
+  </div>
+
+  <div class="poll-container poll-right">
+    <div class="emoji">😈</div>
+    <h1>Explosions are Fun</h1>
+    <button class="right" onclick="vote('fun')">Vote Here</button>
+    <div class="results" id="results-fun">0 votes</div>
+  </div>
+
+  <script>
+    let votes = { stop: 0, fun: 0 };
+
+    function vote(option) {
+      votes[option]++;
+      updateResults();
+    }
+
+    function updateResults() {
+      document.getElementById('results-stop').textContent = votes.stop + ' votes';
+      document.getElementById('results-fun').textContent = votes.fun + ' votes';
+    }
+  </script>
+
+</body>
+</html>
